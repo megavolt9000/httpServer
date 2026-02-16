@@ -1,4 +1,5 @@
 package ru.netology;
+
 import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -12,12 +13,13 @@ import java.util.concurrent.Executors;
 public class Server {
     private final List<String> validPaths = List.of("/index.html", "/spring.svg", "/spring.png", "/resources.html", "/styles.css", "/app.js", "/links.html", "/forms.html", "/classic.html", "/events.html", "/events.js");
     private final ExecutorService executorService = Executors.newFixedThreadPool(64);
-    private static final int PORT = 9996;
+    private static final int PORT = 9999;
     private static final int LIMIT_CONNECTIONS = 64;
 
     public Server() {
 
     }
+
     public void start() {
         try (final ServerSocket serverSocket = new ServerSocket(PORT)) {
             while (true) {
@@ -69,14 +71,14 @@ public class Server {
 
     private String okResponse(String mimeType, long length) {
         return "HTTP/1.1 200 OK\r\n" +
-                "Content-Type: " + mimeType + "\r\n" +
+                "Content-Type: " + "mimeType" + "\r\n" +
                 "Content-Length: " + length + "\r\n" +
                 "Connection: close\r\n" +
                 "\r\n";
 
     }
 
-    private void getTrueResponse (BufferedOutputStream out, String path) throws IOException {
+    private void getTrueResponse(BufferedOutputStream out, String path) throws IOException {
         var filePath = Path.of(".", "public", path);
         var mimeType = Files.probeContentType(filePath);
         // special case for classic
@@ -92,7 +94,10 @@ public class Server {
             final var length = Files.size(filePath);
             out.write(okResponse(mimeType, length).getBytes());
             Files.copy(filePath, out);
-        };
+        }
+        ;
         out.flush();
-    };
+    }
+
+    ;
 }
