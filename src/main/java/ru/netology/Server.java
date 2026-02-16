@@ -12,7 +12,7 @@ import java.util.concurrent.Executors;
 public class Server {
     private final List<String> validPaths = List.of("/index.html", "/spring.svg", "/spring.png", "/resources.html", "/styles.css", "/app.js", "/links.html", "/forms.html", "/classic.html", "/events.html", "/events.js");
     private final ExecutorService executorService = Executors.newFixedThreadPool(64);
-    private static final int PORT = 9999;
+    private static final int PORT = 9996;
     private static final int LIMIT_CONNECTIONS = 64;
 
     public Server() {
