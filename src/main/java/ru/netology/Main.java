@@ -6,6 +6,4 @@ public class Main {
         final var server = new Server();
         server.start();
     }
-
-
 }
